@@ -12,8 +12,6 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 use wait_timeout::ChildExt;
 
-/// Label put on every container we start, so stale ones can be cleaned up.
-const LABEL: &str = "aoc.runner=1";
 /// Where the extra CA bundle is mounted during builds.
 const CA_PATH: &str = "/etc/ssl/certs/ca-certificates.crt";
 
@@ -47,8 +45,7 @@ pub struct Outcome {
     pub exit: Exit,
     pub stdout: Vec<u8>,
     pub stderr: Vec<u8>,
-    /// Time the command itself ran (container start-up excluded where the
-    /// runtime reports it).
+    /// Wall-clock time, including container start-up.
     pub elapsed: Duration,
 }
 
@@ -118,9 +115,12 @@ impl Engine<'_> {
             cache.to_string_lossy().into_owned(),
             job.imp.dir.to_string_lossy().into_owned(),
         );
+        let script = job
+            .imp
+            .expand(job.template, job.sol, &sh_quote(&cache), &sh_quote(&src));
         let mut cmd = Command::new("sh");
         cmd.arg("-c")
-            .arg(job.imp.expand(job.template, job.sol, &cache, &src))
+            .arg(script)
             .current_dir(&job.imp.dir)
             .envs(self.env(job, &cache, &src));
         #[cfg(unix)]
@@ -152,14 +152,28 @@ impl Engine<'_> {
         let run = job.phase == Phase::Run;
         let mode = if run { ":ro,z" } else { ":z" };
 
-        let mut args: Vec<String> =
-            vec!["run".into(), "--name".into(), name.clone(), "--init".into()];
-        args.extend(["--label".into(), LABEL.into()]);
+        let mut args: Vec<String> = vec![
+            "run".into(),
+            "--rm".into(),
+            "--name".into(),
+            name.clone(),
+            "--init".into(),
+        ];
         if job.stdin.is_some() {
             args.push("-i".into());
         }
         if run {
-            args.extend(["--network".into(), "none".into()]);
+            args.extend(
+                [
+                    "--network",
+                    "none",
+                    "--memory",
+                    "8g",
+                    "--pids-limit",
+                    "1024",
+                ]
+                .map(String::from),
+            );
         }
         if let Some(p) = &imp.manifest.platform {
             args.extend(["--platform".into(), p.clone()]);
@@ -196,10 +210,6 @@ impl Engine<'_> {
         ]);
 
         let rt = &self.ctx.runtime;
-        let _cleanup = RemoveOnDrop {
-            runtime: rt,
-            name: &name,
-        };
         let mut cmd = Command::new(rt);
         cmd.args(&args);
         let start = Instant::now();
@@ -212,14 +222,13 @@ impl Engine<'_> {
                 .status();
             let _ = child.kill();
         })?;
-        let wall = start.elapsed();
+        let elapsed = start.elapsed();
         if let Exit::Code(125) = exit {
             bail!(
                 "{rt} could not start the container: {}",
                 String::from_utf8_lossy(&stderr).trim()
             );
         }
-        let elapsed = container_runtime(rt, &name).unwrap_or(wall);
         Ok(Outcome {
             exit,
             stdout,
@@ -324,38 +333,6 @@ impl Engine<'_> {
         }
         Ok(tag)
     }
-
-    /// Remove stopped containers left behind by an interrupted run.
-    pub fn cleanup_stale(&self) {
-        if !self.native {
-            let _ = Command::new(&self.ctx.runtime)
-                .args([
-                    "container",
-                    "prune",
-                    "-f",
-                    "--filter",
-                    &format!("label={LABEL}"),
-                ])
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .status();
-        }
-    }
-}
-
-struct RemoveOnDrop<'a> {
-    runtime: &'a str,
-    name: &'a str,
-}
-
-impl Drop for RemoveOnDrop<'_> {
-    fn drop(&mut self) {
-        let _ = Command::new(self.runtime)
-            .args(["rm", "-f", self.name])
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
-    }
 }
 
 /// On Linux, run containers as the owner of the checkout so files written to
@@ -376,7 +353,7 @@ fn host_user(root: &Path) -> Option<String> {
 
 /// Hash of a Dockerfile plus every file in its context that it mentions by
 /// path (e.g. `COPY stack.yaml stack.yaml.lock ./`).
-fn dockerfile_key(dir: &Path, dockerfile: &str) -> Result<String> {
+pub fn dockerfile_key(dir: &Path, dockerfile: &str) -> Result<String> {
     use sha2::{Digest, Sha256};
     let text = std::fs::read_to_string(dir.join(dockerfile))?;
     let mut h = Sha256::new();
@@ -404,24 +381,6 @@ fn dockerfile_key(dir: &Path, dockerfile: &str) -> Result<String> {
         h.update(std::fs::read(&f)?);
     }
     Ok(h.finalize().iter().map(|b| format!("{b:02x}")).collect())
-}
-
-/// How long the container's process ran, from the runtime's own timestamps.
-fn container_runtime(rt: &str, name: &str) -> Option<Duration> {
-    let out = Command::new(rt)
-        .args([
-            "inspect",
-            "--format",
-            "{{.State.StartedAt}} {{.State.FinishedAt}}",
-            name,
-        ])
-        .output()
-        .ok()?;
-    let text = String::from_utf8(out.stdout).ok()?;
-    let mut it = text.split_whitespace();
-    let started = humantime::parse_rfc3339_weak(it.next()?).ok()?;
-    let finished = humantime::parse_rfc3339_weak(it.next()?).ok()?;
-    finished.duration_since(started).ok()
 }
 
 /// Spawn `cmd`, feed stdin, drain stdout/stderr concurrently (so a chatty
@@ -472,6 +431,10 @@ fn drive(
         };
         Ok((exit, out.join().unwrap(), err.join().unwrap()))
     })
+}
+
+fn sh_quote(s: &str) -> String {
+    format!("'{}'", s.replace('\'', "'\\''"))
 }
 
 fn exit_of(status: ExitStatus) -> Exit {

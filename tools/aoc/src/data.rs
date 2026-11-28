@@ -344,9 +344,7 @@ impl Client {
     fn get(&mut self, url: &str) -> Result<Option<String>> {
         if let Some(last) = self.last {
             let gap = Duration::from_secs(3);
-            if last.elapsed() < gap {
-                std::thread::sleep(gap - last.elapsed());
-            }
+            std::thread::sleep(gap.saturating_sub(last.elapsed()));
         }
         self.last = Some(Instant::now());
         match ureq::get(url)

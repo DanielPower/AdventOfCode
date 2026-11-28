@@ -43,8 +43,6 @@ impl Status {
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Entry {
     pub status: Status,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub ms: Option<u64>,
     pub key: String,
 }
 

@@ -38,7 +38,32 @@ impl Ctx {
         if let Some(p) = ctx.var("AOC_EXTRA_CA") {
             ctx.extra_ca = Some(ctx.resolve(&p));
         }
+        ctx.check_data_dir_ignored()?;
         Ok(ctx)
+    }
+
+    /// Puzzle data must never be committable to this public repository.
+    fn check_data_dir_ignored(&self) -> Result<()> {
+        let Ok(rel) = self.data_dir.strip_prefix(&self.root) else {
+            return Ok(());
+        };
+        let status = std::process::Command::new("git")
+            .arg("-C")
+            .arg(&self.root)
+            .args(["check-ignore", "-q", "--no-index", "--"])
+            .arg(rel.join("input.txt"))
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status();
+        // Exit code 1 means "not ignored"; anything else (no git, not a checkout) is not checked.
+        if status.is_ok_and(|s| s.code() == Some(1)) {
+            bail!(
+                "the data directory {} is inside the repository but not gitignored; \
+                 add it to .gitignore or move it outside the repository",
+                rel.display()
+            );
+        }
+        Ok(())
     }
 
     /// Environment variable, falling back to the repository's (gitignored) `.env` file.

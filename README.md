@@ -80,7 +80,8 @@ directory name is its id, so a year can have several (`rust`, `rust-simd`,
 * The answer is the **last non-empty line of stdout**, so debug output printed
   before it is fine. stderr is free-form.
 * Exit with status 0.
-* Runs have **no network access**, read-only source, and a timeout (60s by default).
+* Runs have **no network access**, read-only source, an 8 GB memory limit and a
+  timeout (60s by default).
 
 ### `aoc.toml`
 
@@ -153,9 +154,10 @@ implementation with a new image.
 
 ## The `aoc` CLI
 
-Needs Docker (or Podman: `AOC_CONTAINER_RUNTIME=podman`) and Rust. `cargo aoc`
-is an alias (`.cargo/config.toml`) that compiles the CLI on first use and
-incrementally after that, so it works from anywhere in the repository.
+Needs Docker and Rust. Podman (`AOC_CONTAINER_RUNTIME=podman`) is untested, and
+`toolchain pin` needs Docker. `cargo aoc` is an alias (`.cargo/config.toml`)
+that compiles the CLI on first use and incrementally after that, so it works
+from anywhere in the repository.
 
 ```sh
 cargo aoc list                       # implementations and their solutions
@@ -226,8 +228,8 @@ sync, at the latest when you next push. Use `--input FILE` (or `-` for stdin) wi
 1. The pre-push hook first records the answers you've submitted for the
    solutions being pushed. It then pushes the data repository, so CI finds
    everything it needs. It never blocks a push.
-2. CI verifies the changed solutions and commits the progress table to `main`.
-   Run `git pull --rebase` before you next push.
+2. CI verifies the changed solutions. When a result changes, it commits the
+   progress table to `main`, so run `git pull --rebase` before you next push.
 
 A pull request from a branch is also checked against your data, but only `main`
 updates the README.
@@ -256,7 +258,12 @@ AOC_SESSION=...           # the `session` cookie from adventofcode.com
 AOC_USER_AGENT="github.com/DanielPower/AdventOfCode by you@example.com"
 # AOC_DATA_DIR=~/src/AdventOfCode-data   # if not .aoc-data/
 # AOC_DATA_SYNC=off                      # to manage the data repository yourself
+# AOC_EXTRA_CA=/path/to/ca-bundle.crt    # behind a TLS-intercepting proxy: a full
+#                                        # bundle (system CAs plus the proxy's), used in builds
 ```
+
+A data directory inside this repository must be gitignored; `cargo aoc` refuses
+to run otherwise.
 
 `cargo aoc fetch YEAR [DAY]` downloads inputs and scrapes the answers you have
 already submitted from the puzzle pages. It skips files that exist and waits

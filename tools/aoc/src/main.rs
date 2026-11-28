@@ -92,9 +92,6 @@ enum Cmd {
         /// Record results in results.json (what CI does)
         #[arg(long)]
         save: bool,
-        /// Also write this run's results (status and timing only) as JSON
-        #[arg(long, value_name = "FILE")]
-        json: Option<PathBuf>,
         /// CI mode: never print answers, outputs or stderr; mask answers in GitHub logs
         #[arg(long)]
         ci: bool,
@@ -257,7 +254,6 @@ fn run(cli: Cli) -> Result<bool> {
                 ctx: &ctx,
                 native: exec.native,
             };
-            engine.cleanup_stale();
             let built = pipeline::build(
                 &engine,
                 &impls,
@@ -276,7 +272,6 @@ fn run(cli: Cli) -> Result<bool> {
         } => {
             let impls = manifest::load_all(&ctx.root)?;
             let engine = Engine { ctx: &ctx, native };
-            engine.cleanup_stale();
             pipeline::run_one(
                 &ctx,
                 &engine,
@@ -292,7 +287,6 @@ fn run(cli: Cli) -> Result<bool> {
             examples,
             changed,
             save,
-            json,
             ci,
         } => {
             let impls = manifest::load_all(&ctx.root)?;
@@ -301,14 +295,12 @@ fn run(cli: Cli) -> Result<bool> {
                 ctx: &ctx,
                 native: exec.native,
             };
-            engine.cleanup_stale();
             let opts = TestOpts {
                 jobs: exec.jobs.unwrap_or_else(pool::default_jobs),
                 ci,
                 changed,
                 examples,
                 save,
-                json,
             };
             pipeline::test(&ctx, &engine, &impls, work, &opts)
         }

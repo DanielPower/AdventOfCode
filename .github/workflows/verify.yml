@@ -40,6 +40,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # On main, the branch tip: it includes the bot's last results.json commit.
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
           fetch-depth: 0 # `aoc build --since` needs history
 
       - name: Check out the private puzzle data

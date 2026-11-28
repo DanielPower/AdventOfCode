@@ -1,7 +1,8 @@
 # Plan: containerized multi-implementation runner, private test data, CI + CLI
 
 > **Status: implemented.** `README.md` is the user guide. This plan is kept for
-> the reasoning behind it. Where the implementation differs from the plan:
+> the reasoning behind it; smaller details below (flags, field names) may be out
+> of date. Where the implementation differs:
 >
 > * **Answers are compared with the last non-empty line of stdout**, not the
 >   whole of stdout, so debug prints are tolerated (2025 day 1 prints them).
@@ -327,9 +328,7 @@ Behaviour:
 {
   "2025/rust/07/1": {
     "status": "pass",
-    "ms": 14,
-    "key": "sha256(impl files + aoc.toml + image digest + data files for that day)",
-    "checked": "2026-11-12T18:00:00Z"
+    "key": "sha256(impl files + aoc.toml + image digest + data files for that day)"
   }
 }
 ```

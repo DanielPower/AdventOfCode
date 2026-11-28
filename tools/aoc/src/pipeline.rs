@@ -7,7 +7,6 @@ use crate::pool::parallel_map;
 use crate::results::{self, Entry, Keyer, Status, Store};
 use crate::sync;
 use anyhow::{Context, Result, bail};
-use serde::Serialize;
 use std::collections::{BTreeMap, HashMap};
 use std::io::{Read, Write};
 use std::path::PathBuf;
@@ -213,7 +212,6 @@ pub struct TestOpts {
     pub changed: bool,
     pub examples: bool,
     pub save: bool,
-    pub json: Option<PathBuf>,
 }
 
 type DayData = (Option<std::sync::Arc<Vec<u8>>>, Answers);
@@ -227,15 +225,9 @@ struct Case {
     key: Option<String>,
 }
 
-#[derive(Serialize)]
 struct Record {
     id: String,
-    #[serde(skip_serializing_if = "String::is_empty")]
-    example: String,
     status: Status,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    ms: Option<u64>,
-    #[serde(skip)]
     key: Option<String>,
 }
 
@@ -276,9 +268,7 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
                 println!("❔ {} {sol}  {why}", imp.name());
                 Record {
                     id: id.clone(),
-                    example: String::new(),
                     status: Status::NoData,
-                    ms: None,
                     key: None,
                 }
             };
@@ -325,7 +315,7 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
             if o.changed
                 && let (Some(k), Some(entry)) = (&key, store.get(imp, sol))
                 && entry.key == *k
-                && entry.status != Status::NoData
+                && matches!(entry.status, Status::Pass | Status::Fail)
             {
                 unchanged += 1;
                 continue;
@@ -373,7 +363,7 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
         };
         if built.failed.contains_key(&(c.i, c.sol)) {
             println!("❌ {name}  build error");
-            return (Status::BuildError, None);
+            return Status::BuildError;
         }
         let timeout = imp
             .run_timeout(c.sol.day)
@@ -389,23 +379,24 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
         });
         let out = match run {
             Ok(out) => out,
+            Err(_) if o.ci => {
+                println!("❌ {name}  could not run");
+                return Status::RuntimeError;
+            }
             Err(e) => {
                 println!("❌ {name}  could not run\n{}", indent(&format!("{e:#}")));
-                return (Status::RuntimeError, None);
+                return Status::RuntimeError;
             }
         };
-        let ms = Some(out.elapsed.as_millis() as u64);
         let status = classify(&out, c.expected.as_ref());
         report(&name, status, &out, c.expected.as_ref(), timeout, o.ci);
-        (status, ms)
+        status
     });
 
-    for (c, (status, ms)) in cases.iter().zip(outcomes) {
+    for (c, status) in cases.iter().zip(outcomes) {
         records.push(Record {
             id: results::id(&impls[c.i], c.sol),
-            example: c.label.clone(),
             status,
-            ms,
             key: c.key.clone(),
         });
     }
@@ -430,7 +421,6 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
                     r.id.clone(),
                     Entry {
                         status: r.status,
-                        ms: r.ms,
                         key: key.clone(),
                     },
                 );
@@ -438,9 +428,6 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
         }
         store.prune(impls);
         store.save(&ctx.root)?;
-    }
-    if let Some(path) = &o.json {
-        std::fs::write(path, serde_json::to_string_pretty(&records)? + "\n")?;
     }
     Ok(failures == 0)
 }

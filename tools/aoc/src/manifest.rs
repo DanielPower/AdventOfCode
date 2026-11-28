@@ -128,11 +128,11 @@ impl Impl {
         }
     }
 
-    /// Text of the toolchain definition (part of the cache key).
+    /// Identifies the toolchain (part of the cache key).
     pub fn toolchain_fingerprint(&self) -> String {
         match (&self.manifest.image, &self.manifest.dockerfile) {
             (Some(image), _) => image.clone(),
-            (_, Some(df)) => std::fs::read_to_string(self.dir.join(df)).unwrap_or_default(),
+            (_, Some(df)) => crate::engine::dockerfile_key(&self.dir, df).unwrap_or_default(),
             _ => String::new(),
         }
     }
