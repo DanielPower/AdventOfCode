@@ -1,10 +1,5 @@
 # Advent of Code
 
-My [Advent of Code](https://adventofcode.com) solutions, several languages and
-years, each built and run in a pinned toolchain container so that compiler and
-runtime updates never break old solutions. [TOOLING.md](TOOLING.md) covers how
-that works and how to set it up.
-
 ## Progress
 
 Verified by CI against my puzzle inputs; see [Continuous integration](TOOLING.md#continuous-integration).
@@ -16,47 +11,65 @@ Verified by CI against my puzzle inputs; see [Continuous integration](TOOLING.md
 
 ### 2025 · 14 ⭐
 
-| Implementation | Language | ⭐ | Days 1–12 |
-| --- | --- | --- | --- |
-| rust | rust | 14 | ✅✅✅✅✅✅✅⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐  | Days 1–12                |
+| -------------- | -------- | --- | ------------------------ |
+| rust           | rust     | 14  | ✅✅✅✅✅✅✅⬜⬜⬜⬜⬜ |
 
 ### 2024 · 25 ⭐
 
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| rust | rust | 25 | ✅✅✅✅✅✅❌✅✅✅✅✅❌❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐  | Days 1–25                                          |
+| -------------- | -------- | --- | -------------------------------------------------- |
+| rust           | rust     | 25  | ✅✅✅✅✅✅❌✅✅✅✅✅❌❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2023 · 17 ⭐
 
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| haskell | haskell | 2 | ⬜⬜⬜⬜⬜⬜✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| rust | rust | 2 | ✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| typescript | typescript | 17 | ✅✅✅✅🟡✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language   | ⭐  | Days 1–25                                          |
+| -------------- | ---------- | --- | -------------------------------------------------- |
+| haskell        | haskell    | 2   | ⬜⬜⬜⬜⬜⬜✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| rust           | rust       | 2   | ✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| typescript     | typescript | 17  | ✅✅✅✅🟡✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2022 · 10 ⭐
 
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| haskell | haskell | 10 | ✅✅✅✅❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐  | Days 1–25                                          |
+| -------------- | -------- | --- | -------------------------------------------------- |
+| haskell        | haskell  | 10  | ✅✅✅✅❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2021 · 14 ⭐
 
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| haskell | haskell | 14 | ✅✅🟡✅✅✅✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐  | Days 1–25                                          |
+| -------------- | -------- | --- | -------------------------------------------------- |
+| haskell        | haskell  | 14  | ✅✅🟡✅✅✅✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2020 · 24 ⭐
 
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| typescript | typescript | 24 | ✅✅✅✅✅✅✅✅✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language   | ⭐  | Days 1–25                                          |
+| -------------- | ---------- | --- | -------------------------------------------------- |
+| typescript     | typescript | 24  | ✅✅✅✅✅✅✅✅✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2019 · 5 ⭐
 
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| python | python | 3 | ✅⬜⬜🟡⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| rust | rust | 2 | ⬜❌✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐  | Days 1–25                                          |
+| -------------- | -------- | --- | -------------------------------------------------- |
+| python         | python   | 3   | ✅⬜⬜🟡⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| rust           | rust     | 2   | ⬜❌✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 <!-- aoc:progress:end -->
+
+## AI usage disclosure
+
+In 2023, I decided to restructure the repo so that each language implementation shares
+a unified testing flow. In 2024, I made each implementation specify a dockerfile, so
+so that implementations would not break over time as language features become
+deprecated.
+
+I had been meaning ever since to integrate these in CI, and implement auto-generated
+stats for the readme. But I never found the time.
+
+In preparation for the 2026 event, I used Claude Code to re-write and finish
+the tooling with CI checks in a way that is compliant with Advent of Code's
+copyright. My inputs and answers are now stored in a separate private repo and
+not redistributed.
+
+AI has not and will not be used for solutions. To do so would defeat the purpose of
+participating in Advent of Code in the first place.
