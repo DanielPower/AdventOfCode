@@ -13,50 +13,50 @@ Verified by CI against my puzzle inputs; see [Continuous integration](#continuou
 
 ✅ both parts · 🟡 one part · ❌ failing · ❔ not verified yet · ⬜ not attempted
 
-### 2019 · 0 ⭐
+### 2019 · 5 ⭐
 
 | Implementation | Language | ⭐ | Days 1–25 |
 | --- | --- | --- | --- |
-| python | python | 0 | ❔⬜⬜❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| rust | rust | 0 | ⬜❔❔❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| python | python | 3 | ✅⬜⬜🟡⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| rust | rust | 2 | ⬜❌✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
-### 2020 · 0 ⭐
-
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| typescript | typescript | 0 | ❔❔❔❔❔❔❔❔❔❔❔❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-
-### 2021 · 0 ⭐
+### 2020 · 24 ⭐
 
 | Implementation | Language | ⭐ | Days 1–25 |
 | --- | --- | --- | --- |
-| haskell | haskell | 0 | ❔❔❔❔❔❔❔❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| typescript | typescript | 24 | ✅✅✅✅✅✅✅✅✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
-### 2022 · 0 ⭐
-
-| Implementation | Language | ⭐ | Days 1–25 |
-| --- | --- | --- | --- |
-| haskell | haskell | 0 | ❔❔❔❔❔❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-
-### 2023 · 0 ⭐
+### 2021 · 14 ⭐
 
 | Implementation | Language | ⭐ | Days 1–25 |
 | --- | --- | --- | --- |
-| haskell | haskell | 0 | ⬜⬜⬜⬜⬜⬜❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| rust | rust | 0 | ❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| typescript | typescript | 0 | ❔❔❔❔❔❔❔❔❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| haskell | haskell | 14 | ✅✅🟡✅✅✅✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
-### 2024 · 0 ⭐
+### 2022 · 10 ⭐
 
 | Implementation | Language | ⭐ | Days 1–25 |
 | --- | --- | --- | --- |
-| rust | rust | 0 | ❔❔❔❔❔❔❔❔❔❔❔❔❔❔❔⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| haskell | haskell | 10 | ✅✅✅✅❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
-### 2025 · 0 ⭐
+### 2023 · 17 ⭐
+
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| haskell | haskell | 2 | ⬜⬜⬜⬜⬜⬜✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| rust | rust | 2 | ✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| typescript | typescript | 17 | ✅✅✅✅🟡✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+
+### 2024 · 25 ⭐
+
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| rust | rust | 25 | ✅✅✅✅✅✅❌✅✅✅✅✅❌❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+
+### 2025 · 14 ⭐
 
 | Implementation | Language | ⭐ | Days 1–12 |
 | --- | --- | --- | --- |
-| rust | rust | 0 | ❔❔❔❔❔❔❔⬜⬜⬜⬜⬜ |
+| rust | rust | 14 | ✅✅✅✅✅✅✅⬜⬜⬜⬜⬜ |
 
 <!-- aoc:progress:end -->
 

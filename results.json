@@ -1,4 +1,501 @@
 {
   "version": 1,
-  "results": {}
+  "results": {
+    "2019/python/01/1": {
+      "status": "pass",
+      "key": "d0aaf03d8653538f97e2f349f1f314ab2ce010cb52df3320db8c4d6daeaf5d92"
+    },
+    "2019/python/01/2": {
+      "status": "pass",
+      "key": "15090f2e592869289bdabc8e75cf73323eff85c64a539f4f76df56e19e3bbbbb"
+    },
+    "2019/python/04/2": {
+      "status": "pass",
+      "key": "1c56916c4d5743bc31a1f57955192f9be1dded45a5fc45e1d3707b835bcca98f"
+    },
+    "2019/rust/02/1": {
+      "status": "fail",
+      "key": "d0414a8df8f6ab77d9b779d930c34bef63e7eac494542bbd0a21e0ef2b813a2d"
+    },
+    "2019/rust/02/2": {
+      "status": "fail",
+      "key": "ea3028afdc90b20310920b05723ac59bbbeedcd32e1990bccb66df34607081ec"
+    },
+    "2019/rust/03/1": {
+      "status": "pass",
+      "key": "4bf68237c4cdbd6daf15556a681233c408a392acd802dd95fdf1cb9b3e5a7886"
+    },
+    "2019/rust/03/2": {
+      "status": "pass",
+      "key": "50b2c992314118040ff0c31c419994cd042dabb58be08910e4e5cd5586a6d384"
+    },
+    "2019/rust/04/1": {
+      "status": "build-error",
+      "key": "b8587bde2c78c34a420156b1935a5af8c2fb4a5fecc53da256dc381a3158940a"
+    },
+    "2020/typescript/01/1": {
+      "status": "pass",
+      "key": "3c4454454022130d1109347ade148bd742a05e4e2edf2c64fdcd9cbd1fc5fe14"
+    },
+    "2020/typescript/01/2": {
+      "status": "pass",
+      "key": "bd9fa4c809c2cf028eadb41d8c253b88ebf859bd3f61d3b01eb2e72888309e6c"
+    },
+    "2020/typescript/02/1": {
+      "status": "pass",
+      "key": "e695ba757823b7c9125bf989bfc7baa537d957465e52552bd39be02609a2bdb5"
+    },
+    "2020/typescript/02/2": {
+      "status": "pass",
+      "key": "f7d4a54e5c36e897ebdf9aeb6f5175f57fe4740a926e595dea8742feac865a50"
+    },
+    "2020/typescript/03/1": {
+      "status": "pass",
+      "key": "5ad4987215cc07296abb4dbb41168f6b4104a0823c06dc09d5da0a40b55adccf"
+    },
+    "2020/typescript/03/2": {
+      "status": "pass",
+      "key": "b3b0de03b896d31032cb77cc432c3702288647e945a91f1e06c7055ac1f12b7b"
+    },
+    "2020/typescript/04/1": {
+      "status": "pass",
+      "key": "45d661d15d34a8751d2ca74dade3b2cd848f7ed89945d838e4dcc426e6745889"
+    },
+    "2020/typescript/04/2": {
+      "status": "pass",
+      "key": "27bf61bdd502e37db25016980ecece0bd7b1a5c4faf7ea7b6f13e2d6d3f94f11"
+    },
+    "2020/typescript/05/1": {
+      "status": "pass",
+      "key": "9fef0dd0029413b4fb0d6606ae664bf8de239c0cc4bd3863cf650d506c579d2e"
+    },
+    "2020/typescript/05/2": {
+      "status": "pass",
+      "key": "5408b5f26e3cfcb8e1c54ad311b537a6b287f84eac09a8becd07e9bc3a1149ac"
+    },
+    "2020/typescript/06/1": {
+      "status": "pass",
+      "key": "11b6f71f66c05d9e4b4ff16ceb497a44de2572a8caeba322492a6ff40847186f"
+    },
+    "2020/typescript/06/2": {
+      "status": "pass",
+      "key": "03fd4b5f7b8c5dc4569a37bac73a7b91d358f699562bd6656a2820e076afffc8"
+    },
+    "2020/typescript/07/1": {
+      "status": "pass",
+      "key": "3a2f26a539cbb01f539792b1a1ea3f095a7f3977aa4e00630eb70570f6ebc611"
+    },
+    "2020/typescript/07/2": {
+      "status": "pass",
+      "key": "1f8e70287047ddcef43edaef78b5a9d7d5266b69a49bad0a1f17d0bc3fbff917"
+    },
+    "2020/typescript/08/1": {
+      "status": "pass",
+      "key": "7408d34900d0a6c4f8e2939279b43f0f91ed0f9e4c32c9fcce75760fab51c6f9"
+    },
+    "2020/typescript/08/2": {
+      "status": "pass",
+      "key": "57bd76a2eed56fedde7761365c36dbe1d03d6cdb3e79887d00d50682b97307b6"
+    },
+    "2020/typescript/09/1": {
+      "status": "pass",
+      "key": "1ad49e505ea47089f7fbf53f3646c461968d4863cea43ff5b3aa41d9da9691ae"
+    },
+    "2020/typescript/09/2": {
+      "status": "pass",
+      "key": "70eb1704af3a870522d6bed57c953168b715e864f7cba0e8b823906fe673a84d"
+    },
+    "2020/typescript/10/1": {
+      "status": "pass",
+      "key": "cf0bb3278589e64781e66f7629f4aa7f41fc7565855900471540d61e2828e64e"
+    },
+    "2020/typescript/10/2": {
+      "status": "pass",
+      "key": "a9815bbca757282d3a8289ea0a0fae95a32bc075ee66e0f007aab319ffd6375f"
+    },
+    "2020/typescript/11/1": {
+      "status": "pass",
+      "key": "7a78c797bdd5976d7557c6065d394b0c57a7f4619c9001df1177f36d0e902ea1"
+    },
+    "2020/typescript/11/2": {
+      "status": "pass",
+      "key": "d56e874770f042e8f092efd2feeb91eb0b37363ebeb271b26d1d2d3c364edcd2"
+    },
+    "2020/typescript/12/1": {
+      "status": "pass",
+      "key": "beeda3b6232b070a030341b862b05fc9216d79e88f57b492aaae5db075bb1db8"
+    },
+    "2020/typescript/12/2": {
+      "status": "pass",
+      "key": "c3f9d03adc07ae89e861c239a3046296d857e8aadf441db2562ce45ba15ec266"
+    },
+    "2021/haskell/01/1": {
+      "status": "pass",
+      "key": "5bab9a606ed2b5fca4e9d75c5efcb92ad8886a05a07258ae6fa87381424a713a"
+    },
+    "2021/haskell/01/2": {
+      "status": "pass",
+      "key": "1a6eba85c10ea31da91b1e8b9a4b528176a4335050880b5333d47cda46e07dd6"
+    },
+    "2021/haskell/02/1": {
+      "status": "pass",
+      "key": "6fe01b7b07a3cff4a699ed53550bf9cd61127cc3de5242e3051b503689837960"
+    },
+    "2021/haskell/02/2": {
+      "status": "pass",
+      "key": "95fda0b144164f49e1765d90cac4d1805486c1f31497bfa6d9623c3d38d280f3"
+    },
+    "2021/haskell/03/1": {
+      "status": "pass",
+      "key": "e9a8e70b3021713291bc4558e8f3e27bdfc7a761fcba242fb2f945cec2802c44"
+    },
+    "2021/haskell/04/1": {
+      "status": "pass",
+      "key": "094339e1ddf7b4035b042f4d94527422dcdec93faf6950443b39e3050bbef066"
+    },
+    "2021/haskell/04/2": {
+      "status": "pass",
+      "key": "f922cdab911c96a25e67faf2ac2311bc3496b73bead0c795a31ffb1091bfc252"
+    },
+    "2021/haskell/05/1": {
+      "status": "pass",
+      "key": "c19288804b0a3bc0ac9c90ae1d6653333060ba7eb59c85073522af7795c924f4"
+    },
+    "2021/haskell/05/2": {
+      "status": "pass",
+      "key": "f9c3e7cb32110f8413a9aee36a63c5cf3e1422145c9c4268e18ced1a92709fff"
+    },
+    "2021/haskell/06/1": {
+      "status": "pass",
+      "key": "3948335d6c50674d03943dd1af00520b438e595e408b36c0bce10785dca68a68"
+    },
+    "2021/haskell/06/2": {
+      "status": "pass",
+      "key": "2976704d577f4d2ece761f11b43ffc02390125b5cb620bf2e9f0ca514ecc849d"
+    },
+    "2021/haskell/07/1": {
+      "status": "pass",
+      "key": "1c16343279db5ea6e4f8820b5e52d6ef90901f9fcf903ea40b91c961aedafcae"
+    },
+    "2021/haskell/07/2": {
+      "status": "pass",
+      "key": "ed8e81331b6b8fb26230b997a9df8c7d14ebf077b247d656f331839436dee027"
+    },
+    "2021/haskell/08/1": {
+      "status": "fail",
+      "key": "692570bdebddf593e9e07218b750fc56ecf5e5380d9a488b4a48cb84492ad023"
+    },
+    "2021/haskell/08/2": {
+      "status": "pass",
+      "key": "557f68e73e830711bc832a5c738296c3155cf37b6b65d3c5f38fac435fe88980"
+    },
+    "2022/haskell/01/1": {
+      "status": "pass",
+      "key": "cdace9d868bc54c193b516cc82731a9536b3f6ae2a44aa06bcde4247538064ff"
+    },
+    "2022/haskell/01/2": {
+      "status": "pass",
+      "key": "634162fd68f48d6907465a824acf0e1e8cba52845c94519c27011da4dc092027"
+    },
+    "2022/haskell/02/1": {
+      "status": "pass",
+      "key": "234bf84ed1f7215234635ac02b68e50b3ecbdbe0df16f20616a1565326bc61e5"
+    },
+    "2022/haskell/02/2": {
+      "status": "pass",
+      "key": "b06adf7dda2e3cb803c34fa2676e723fb785b042d70eb493f3419b4b77a6d73c"
+    },
+    "2022/haskell/03/1": {
+      "status": "pass",
+      "key": "a5eb2a4f242e1e95c9e22f2242dad2f2258b39dac9a499686dfe6cff3a7b0059"
+    },
+    "2022/haskell/03/2": {
+      "status": "pass",
+      "key": "9883adce7716199953a717bbf052a0b3c9c5c856ef705e425f3e2d86747d5f46"
+    },
+    "2022/haskell/04/1": {
+      "status": "pass",
+      "key": "a2b4ab5d5a65e0e553b9acde0313ed9812bf742ca7861776291ed8ca0b9414a2"
+    },
+    "2022/haskell/04/2": {
+      "status": "pass",
+      "key": "4dc381ad659c4950b93068f1b2c9016d1674199b4b5f9cd3106f78b47149d0b4"
+    },
+    "2022/haskell/05/1": {
+      "status": "fail",
+      "key": "36deb295bb254c3f46b7f803782cb3d4cbf71c19f7dc0287f2fa33419132bdef"
+    },
+    "2022/haskell/05/2": {
+      "status": "fail",
+      "key": "fa4f3c3fe26ace23abdcce566d8c26f5b00aae053c1c85ec12388f4afa9e4c08"
+    },
+    "2022/haskell/06/1": {
+      "status": "pass",
+      "key": "904e1cca4201ec00be740ae116acda3f71efc142eda1ab24b240f93884e4ca4c"
+    },
+    "2022/haskell/06/2": {
+      "status": "pass",
+      "key": "a3f62e5908e368ffdb7b9213c17f6b22835e77180c0ca376f7e08acaa5cddf99"
+    },
+    "2023/haskell/07/1": {
+      "status": "pass",
+      "key": "3c295779eb4f602a34d5ec813c0f6d93c85d451ea3861e7682478fa1d52590d5"
+    },
+    "2023/haskell/07/2": {
+      "status": "pass",
+      "key": "476bb5c36441ce123d0fb95f167e51c728c01201f2983ea6401b4046353c9ba8"
+    },
+    "2023/rust/01/1": {
+      "status": "pass",
+      "key": "0ce61a1f26b2174d3d0b574252b10c87051bb9d856df4efe4cf36722d1863c2b"
+    },
+    "2023/rust/01/2": {
+      "status": "pass",
+      "key": "ecac2d112a8af4ffe3c894db898ef9b872a61e35bb9bfd7080ef2b20e32219be"
+    },
+    "2023/typescript/01/1": {
+      "status": "pass",
+      "key": "ded94042b6777fad84bfbf70c6b7148ba00e4db7b1c17791da3556be6c9ed920"
+    },
+    "2023/typescript/01/2": {
+      "status": "pass",
+      "key": "c5f48965d3d5e4e704fc0ceece1771f38e62710aa7701c056456897c3b464ccd"
+    },
+    "2023/typescript/02/1": {
+      "status": "pass",
+      "key": "47aaaeaee348115b249b1e6b2f237bf9d3ef8c2b3a36fbb3473e996e5ec0ab1e"
+    },
+    "2023/typescript/02/2": {
+      "status": "pass",
+      "key": "bbbe4a9c0259301715c1f3db554c99b746e1dcbe7d5a78af668b9bf9baadf85a"
+    },
+    "2023/typescript/03/1": {
+      "status": "pass",
+      "key": "2777ed69550516e9740f098fc87138ab0bcdff2f070ebfdbd4f7fab7c3bbe40e"
+    },
+    "2023/typescript/03/2": {
+      "status": "pass",
+      "key": "469594c39b845bbff9fe897b3ba0aa9292992afcd595ac834792fae39f582682"
+    },
+    "2023/typescript/04/1": {
+      "status": "pass",
+      "key": "a95ea60727b507a7ae840e2e42e89eb4f5ec2996f1533fab7202a31ba918dafc"
+    },
+    "2023/typescript/04/2": {
+      "status": "pass",
+      "key": "0ab7bcb9222e7edc6c9d7900af44dc4d1b9d09994f7c2f0416e1886caf93037f"
+    },
+    "2023/typescript/05/1": {
+      "status": "pass",
+      "key": "269b76f07b3f055af9f5b7cd784d52960dcbdef0e4f52bb635bebebe8f4a3b75"
+    },
+    "2023/typescript/06/1": {
+      "status": "pass",
+      "key": "9e19a1d6c0e2b6334247bf1015393766eec62a944869616808872641edd3a116"
+    },
+    "2023/typescript/06/2": {
+      "status": "pass",
+      "key": "4e7a425f24b8d9db40e539f395891a86919127b2c18ed4e84c1e593378d5462a"
+    },
+    "2023/typescript/07/1": {
+      "status": "pass",
+      "key": "d6cd402fa6c23ab6b67f03aaf859840ee26268381daf74a40f97a8445fca20c9"
+    },
+    "2023/typescript/07/2": {
+      "status": "pass",
+      "key": "3e9a75fa103570791cbc7d8f402b85461d81d38ede12fab83cdc15c337b0a9cf"
+    },
+    "2023/typescript/08/1": {
+      "status": "pass",
+      "key": "d276804a2c6801e9a7145a66b165b697763334fb32eba179eda2784d8b3cd1d5"
+    },
+    "2023/typescript/08/2": {
+      "status": "pass",
+      "key": "a51a166fddfafe0b3fae6ac57c6bb1b1f794bbde95a5e30143db16ff9fa08aab"
+    },
+    "2023/typescript/09/1": {
+      "status": "pass",
+      "key": "7e07b4da29392eb421b3c7219d255a666e16caec56b675d77b19cba17d70bd73"
+    },
+    "2023/typescript/09/2": {
+      "status": "pass",
+      "key": "2a52cb5bea1f23e0d24f88e2b3cc7f4774257df2c66c2eb0e8f8c4c6aaff4f22"
+    },
+    "2024/rust/01/1": {
+      "status": "pass",
+      "key": "34208a4d6d6fbccdb6a9b6813d98ac7626cabde10aa13eb12411eda8af2c6432"
+    },
+    "2024/rust/01/2": {
+      "status": "pass",
+      "key": "338d25844ee9d678825171b6476d8d62702308f2face69711d54947d6d4487a2"
+    },
+    "2024/rust/02/1": {
+      "status": "pass",
+      "key": "31d1badc97bbd2eaa5f42119e0d3f0871c87a6a13c993387260f06e2ca6bd6ea"
+    },
+    "2024/rust/02/2": {
+      "status": "pass",
+      "key": "4770dc171e02d61f875eef5f33b0d4a0569efe99050cf82d0b06b2864f1553e3"
+    },
+    "2024/rust/03/1": {
+      "status": "pass",
+      "key": "1676b4c1acf8da18c5f57dc9754a0026bd7f44d9cf91361cc9b222245cc99de0"
+    },
+    "2024/rust/03/2": {
+      "status": "pass",
+      "key": "e95fa3c95d29c3e6db5339fda350f98b1488ea6295a43e1d3e9a6ead2de29f49"
+    },
+    "2024/rust/04/1": {
+      "status": "pass",
+      "key": "58ea4e22c34b0663a415e58458020bc27669562889a3b2b2949e3f95de6e46bc"
+    },
+    "2024/rust/04/2": {
+      "status": "pass",
+      "key": "e388c59c010096a9905aa78237f1ce0be76311ed9962138327dde73fad60c244"
+    },
+    "2024/rust/05/1": {
+      "status": "pass",
+      "key": "df1dd9f76a1ce385e88b6c31a9f6dbdcc8869f7560a16272687d6f8942c3ca63"
+    },
+    "2024/rust/05/2": {
+      "status": "pass",
+      "key": "bd4d372ba297bcc623c54e4fd7336edd2639ebfa66fec11767eb54bdf1a420f4"
+    },
+    "2024/rust/06/1": {
+      "status": "pass",
+      "key": "334ef81ded312e938ef44bd46ef65b4ac5e487926ee65052a704c4cc1b2931a5"
+    },
+    "2024/rust/06/2": {
+      "status": "pass",
+      "key": "0dc1e06dac8df42e45083f64d906cc2c4382a0c0b0f4fb3ff5eb69a9b32cb552"
+    },
+    "2024/rust/07/1": {
+      "status": "fail",
+      "key": "a5f127d27e048676d99bed5e2e21e64d9885996d02346584db80cac93c1cb6c3"
+    },
+    "2024/rust/07/2": {
+      "status": "fail",
+      "key": "23444f61772b1b72a3a383e0f6edfe575916658f56cdcbba0f63d0bf45960543"
+    },
+    "2024/rust/08/1": {
+      "status": "pass",
+      "key": "766daeb823ac33ddcff502ce410e0a414421af4a3dda261a5e14471a973ceaa3"
+    },
+    "2024/rust/08/2": {
+      "status": "pass",
+      "key": "7d9453c1c10ee39fd7cfc1f78f8ede502c414a3596ba9db6861062e934a52987"
+    },
+    "2024/rust/09/1": {
+      "status": "pass",
+      "key": "ef0cbbd50f4f37c7b87abbdc3eb93c58902cafbead5f7a23445ccac73c2026ac"
+    },
+    "2024/rust/09/2": {
+      "status": "pass",
+      "key": "125d10996dc305c5f3a5cacf88cd3ea13029755886ae1c5101bfcd8b45cebcb0"
+    },
+    "2024/rust/10/1": {
+      "status": "pass",
+      "key": "3099aee11b04b308b8a82902373ec44d2d1d0ebf18c20e93532a29f87585331b"
+    },
+    "2024/rust/10/2": {
+      "status": "pass",
+      "key": "c21355e72256e79da36b50a8fca6d0a1a46e13f91709f92fdbb6662c3fa30455"
+    },
+    "2024/rust/11/1": {
+      "status": "pass",
+      "key": "db7340aa10c4863631c975e2ec1a30ddeb1bd386517d3b61c0cf5b9f15e5cd85"
+    },
+    "2024/rust/11/2": {
+      "status": "pass",
+      "key": "fe92ec181530c544b5ffaa26912bdd2e9edc6e1cd3b47caac2b73ad9c4270fd2"
+    },
+    "2024/rust/12/1": {
+      "status": "pass",
+      "key": "0c9cefe58aa52f16ce3ddc2fbe6f990b116d5f4759ecc3058284a87cf98ec600"
+    },
+    "2024/rust/12/2": {
+      "status": "pass",
+      "key": "0c1506b0129104fed33c8d75f10a64278fad4103ddfed73bf113b18522113eef"
+    },
+    "2024/rust/13/1": {
+      "status": "fail",
+      "key": "f0e2df84c8146d3a8fd1f8b5abbac129449483ecbbb7cedd08d73082b53b08cb"
+    },
+    "2024/rust/13/2": {
+      "status": "fail",
+      "key": "0dfb8bf4cc92a436bbad7ba1804636242b02c78ec7da687dafac860bf373c066"
+    },
+    "2024/rust/14/1": {
+      "status": "pass",
+      "key": "672b21054ff7ed8df7e9cc4f92630ba8d5f0d2bf05ab83ed54efcbe61e912a07"
+    },
+    "2024/rust/14/2": {
+      "status": "fail",
+      "key": "117f307cfe0054b8fb015e7b6d35d796f1b503f58b400d2f67e22b74a79188cb"
+    },
+    "2024/rust/15/1": {
+      "status": "pass",
+      "key": "71975fb7aca2540c8abd579bd945db1f476b96b13b53c2c2ff17a046935110ec"
+    },
+    "2024/rust/15/2": {
+      "status": "pass",
+      "key": "b6de286390ce8b2ccd6a51916aac7ff256ce6df3ea2aa20d658bfb5a87281a40"
+    },
+    "2025/rust/01/1": {
+      "status": "pass",
+      "key": "85348adb06d88c2628834aa88c9fb0ec2a1b83293fb68f43e2a78ff0865d36b5"
+    },
+    "2025/rust/01/2": {
+      "status": "pass",
+      "key": "b3469065bb4a5572c3839173e364bbe539be12014528810728b50f391c6628ea"
+    },
+    "2025/rust/02/1": {
+      "status": "pass",
+      "key": "8990dc2ab074caacd0427c61899e5adfe769857df89558b928558e642886428b"
+    },
+    "2025/rust/02/2": {
+      "status": "pass",
+      "key": "6468833eea878deca02702bb05f8d75cd818c0b807d69fcc71756476066ffb60"
+    },
+    "2025/rust/03/1": {
+      "status": "pass",
+      "key": "df4c66de3c29439640e6dde2d5f4e0c4ef37d99aee0d2c78a588571cda8f0538"
+    },
+    "2025/rust/03/2": {
+      "status": "pass",
+      "key": "9f8250634ff004eab3cc6216f9fddf3bec5b0c1a1c6a04067d632d2e8a4d0083"
+    },
+    "2025/rust/04/1": {
+      "status": "pass",
+      "key": "7ae2131fcd5340954a44abec6755d2f147c0fcaf02921d58b5cb5be4aae99ecf"
+    },
+    "2025/rust/04/2": {
+      "status": "pass",
+      "key": "b2bada31b40a263f1268ac3d659138f65510ff6b67254a0a5c3cd9a85478f138"
+    },
+    "2025/rust/05/1": {
+      "status": "pass",
+      "key": "2d47aa621c27a04d8b7c7fbe9e49228d5d7270d9cd110a6a27e2baa07283f3be"
+    },
+    "2025/rust/05/2": {
+      "status": "pass",
+      "key": "a29636db52cc74155566d8c2250d4bfe65035b9d43c70242b8bc8d8ac02205a1"
+    },
+    "2025/rust/06/1": {
+      "status": "pass",
+      "key": "1c0874af8f04ccd3330f5831cb86b7bec238f319ffa074c6538c4854867ad9d2"
+    },
+    "2025/rust/06/2": {
+      "status": "pass",
+      "key": "579fe6c3d1935300cb8803a32069e0a20dac32ffc8aeec44f5b1ffbf347c42e4"
+    },
+    "2025/rust/07/1": {
+      "status": "pass",
+      "key": "c320ef6705257a77c5a8885c3e7d8b44d4a568dd680b72d6de4463078cdd08b5"
+    },
+    "2025/rust/07/2": {
+      "status": "pass",
+      "key": "1f586352c4b9da2b9f70fd690b2e7f11ea608d6f0022373943f5f93a1a4206c4"
+    }
+  }
 }
