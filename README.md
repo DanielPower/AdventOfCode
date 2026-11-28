@@ -11,48 +11,48 @@ Verified by CI against my puzzle inputs; see [Continuous integration](TOOLING.md
 
 ### 2025 · 14 ⭐
 
-| Implementation | Language | ⭐  | Days 1–12                |
-| -------------- | -------- | --- | ------------------------ |
-| rust           | rust     | 14  | ✅✅✅✅✅✅✅⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐ | Days 1–12 |
+| --- | --- | --- | --- |
+| rust | rust | 14 | ✅✅✅✅✅✅✅⬜⬜⬜⬜⬜ |
 
 ### 2024 · 25 ⭐
 
-| Implementation | Language | ⭐  | Days 1–25                                          |
-| -------------- | -------- | --- | -------------------------------------------------- |
-| rust           | rust     | 25  | ✅✅✅✅✅✅❌✅✅✅✅✅❌❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| rust | rust | 25 | ✅✅✅✅✅✅❌✅✅✅✅✅❌❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2023 · 17 ⭐
 
-| Implementation | Language   | ⭐  | Days 1–25                                          |
-| -------------- | ---------- | --- | -------------------------------------------------- |
-| haskell        | haskell    | 2   | ⬜⬜⬜⬜⬜⬜✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| rust           | rust       | 2   | ✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| typescript     | typescript | 17  | ✅✅✅✅🟡✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| haskell | haskell | 2 | ⬜⬜⬜⬜⬜⬜✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| rust | rust | 2 | ✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| typescript | typescript | 17 | ✅✅✅✅🟡✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2022 · 10 ⭐
 
-| Implementation | Language | ⭐  | Days 1–25                                          |
-| -------------- | -------- | --- | -------------------------------------------------- |
-| haskell        | haskell  | 10  | ✅✅✅✅❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| haskell | haskell | 10 | ✅✅✅✅❌✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2021 · 14 ⭐
 
-| Implementation | Language | ⭐  | Days 1–25                                          |
-| -------------- | -------- | --- | -------------------------------------------------- |
-| haskell        | haskell  | 14  | ✅✅🟡✅✅✅✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| haskell | haskell | 14 | ✅✅🟡✅✅✅✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2020 · 24 ⭐
 
-| Implementation | Language   | ⭐  | Days 1–25                                          |
-| -------------- | ---------- | --- | -------------------------------------------------- |
-| typescript     | typescript | 24  | ✅✅✅✅✅✅✅✅✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| typescript | typescript | 24 | ✅✅✅✅✅✅✅✅✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2019 · 5 ⭐
 
-| Implementation | Language | ⭐  | Days 1–25                                          |
-| -------------- | -------- | --- | -------------------------------------------------- |
-| python         | python   | 3   | ✅⬜⬜🟡⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
-| rust           | rust     | 2   | ⬜❌✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Implementation | Language | ⭐ | Days 1–25 |
+| --- | --- | --- | --- |
+| python | python | 3 | ✅⬜⬜🟡⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| rust | rust | 2 | ⬜❌✅❌⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 <!-- aoc:progress:end -->
 
