@@ -79,7 +79,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .aoc-cache
-          key: aoc-cache-${{ runner.os }}-${{ hashFiles('*/*/aoc.toml', '*/*/**/Cargo.lock', '*/*/**/stack.yaml.lock') }}
+          key: aoc-cache-${{ runner.os }}-${{ hashFiles('*/*/aoc.toml', '*/*/**/Cargo.lock') }}
           restore-keys: aoc-cache-${{ runner.os }}-
 
       - name: Verify solutions

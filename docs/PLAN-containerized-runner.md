@@ -9,18 +9,18 @@
 > * **Rust crates are built with `cargo install --root {cache}/out/...`**,
 >   because several crates' package names don't match their directory
 >   (e.g. `01/part2` is named `part1`).
-> * **The Haskell toolchains install a current `stack` (3.11.1, checksums
->   pinned) next to the original GHC.** The `stack` shipped with the old GHC
->   images can no longer verify Hackage's signing keys. This is the kind of
->   bit-rot the design exists to contain.
+> * **The Haskell solutions build with plain `ghc` in the stock GHC images**,
+>   with no `stack`, `cabal` or Hackage. The `stack` and `cabal` shipped with
+>   those images can no longer verify Hackage's signing keys, and the solutions
+>   only used two functions from `split`, now in a local `Data.List.Split`.
 > * **Dockerfile-based toolchain images are rebuilt only when the Dockerfile
 >   or a file it names changes** (tracked with an image label). Unchanged
 >   toolchains work offline and don't touch the registry.
 > * **`results.json` is written only with `--save`** (which CI passes), so a
 >   local run can't vouch for a solution in CI's place.
 > * **The CI workflow has an optional Docker Hub login**, because anonymous
->   pulls are rate-limited. **It also frees disk space**, because the Haskell
->   images are about 6 GB each.
+>   pulls are rate-limited. **It also frees disk space**, because the GHC
+>   images are large.
 > * **`aoc new` scaffolds from a per-implementation `[new]` section**: a
 >   template folder copied with `{{day}}`-style placeholders, then an optional
 >   command run in the toolchain container (e.g. `cargo init`).
