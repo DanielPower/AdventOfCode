@@ -64,7 +64,7 @@ pub fn render(impls: &[Impl], store: &Store) -> String {
     for imp in impls {
         by_year.entry(imp.year).or_default().push(imp);
     }
-    for (year, impls) in by_year {
+    for (year, impls) in by_year.into_iter().rev() {
         let days = days_in_year(year);
         let stars: BTreeSet<Solution> = impls
             .iter()
