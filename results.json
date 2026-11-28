@@ -131,119 +131,119 @@
     },
     "2021/haskell/01/1": {
       "status": "pass",
-      "key": "5bab9a606ed2b5fca4e9d75c5efcb92ad8886a05a07258ae6fa87381424a713a"
+      "key": "5e2ff8fe5a308da253aed54c61016c15ca3237d3e112814e5c2a9bad9bb6e7cf"
     },
     "2021/haskell/01/2": {
       "status": "pass",
-      "key": "1a6eba85c10ea31da91b1e8b9a4b528176a4335050880b5333d47cda46e07dd6"
+      "key": "bffe0255da47896fd91471ee3d8927b35b378fcaf8d50f8e8ebcfdce3da889fb"
     },
     "2021/haskell/02/1": {
       "status": "pass",
-      "key": "6fe01b7b07a3cff4a699ed53550bf9cd61127cc3de5242e3051b503689837960"
+      "key": "62baf72865e5ccd8f6e1a39fb5a478b2b98928d74d40e1dae1f91f0c3be2f1ae"
     },
     "2021/haskell/02/2": {
       "status": "pass",
-      "key": "95fda0b144164f49e1765d90cac4d1805486c1f31497bfa6d9623c3d38d280f3"
+      "key": "b7ff607282cca503392d511115cbdf80889684c06085f6b3ef0a53926183f913"
     },
     "2021/haskell/03/1": {
       "status": "pass",
-      "key": "e9a8e70b3021713291bc4558e8f3e27bdfc7a761fcba242fb2f945cec2802c44"
+      "key": "f3efaa740e73404718eb352cc814549c57a2d363295914081622afa44010d1b3"
     },
     "2021/haskell/04/1": {
       "status": "pass",
-      "key": "094339e1ddf7b4035b042f4d94527422dcdec93faf6950443b39e3050bbef066"
+      "key": "9a5e93aecc2ff3144887cfae7cf73da98d3ad1cae555c68b8960768cbae7bba0"
     },
     "2021/haskell/04/2": {
       "status": "pass",
-      "key": "f922cdab911c96a25e67faf2ac2311bc3496b73bead0c795a31ffb1091bfc252"
+      "key": "1f4a17ea8f2ffec1a1ec911fca092d83630fed2e8a631657f25c1c069022f397"
     },
     "2021/haskell/05/1": {
       "status": "pass",
-      "key": "c19288804b0a3bc0ac9c90ae1d6653333060ba7eb59c85073522af7795c924f4"
+      "key": "e557325ab338c8ab2784c4dcfa7c37f0c8705a45dd489d374f0c669ce641ee13"
     },
     "2021/haskell/05/2": {
       "status": "pass",
-      "key": "f9c3e7cb32110f8413a9aee36a63c5cf3e1422145c9c4268e18ced1a92709fff"
+      "key": "be9fcbe9fa462e3dce2e1cb801d5b1ee95d4f842f9b5759f3f0143d93ef34ab1"
     },
     "2021/haskell/06/1": {
       "status": "pass",
-      "key": "3948335d6c50674d03943dd1af00520b438e595e408b36c0bce10785dca68a68"
+      "key": "7a83990caedf9fe6fa14c6e764529e999d44f25a4c39ca0377fc6b5175ffe045"
     },
     "2021/haskell/06/2": {
       "status": "pass",
-      "key": "2976704d577f4d2ece761f11b43ffc02390125b5cb620bf2e9f0ca514ecc849d"
+      "key": "8016356621979c8832ba524dc99ce5bf0ad2781f58723422886e6293f72bce8d"
     },
     "2021/haskell/07/1": {
       "status": "pass",
-      "key": "1c16343279db5ea6e4f8820b5e52d6ef90901f9fcf903ea40b91c961aedafcae"
+      "key": "aecca6108c48c021ad1e8932322114c4038e43fb9eda6a212a33d9f68e298a0f"
     },
     "2021/haskell/07/2": {
       "status": "pass",
-      "key": "ed8e81331b6b8fb26230b997a9df8c7d14ebf077b247d656f331839436dee027"
+      "key": "9acaa37b5ed0e059837839d28e024c52fedc6819f55e4567bd20d33f6ca7b423"
     },
     "2021/haskell/08/1": {
       "status": "fail",
-      "key": "692570bdebddf593e9e07218b750fc56ecf5e5380d9a488b4a48cb84492ad023"
+      "key": "cb51339418e64f4abaea5bc295c23d40875a83130dabd32d7663bb4727f65091"
     },
     "2021/haskell/08/2": {
       "status": "pass",
-      "key": "557f68e73e830711bc832a5c738296c3155cf37b6b65d3c5f38fac435fe88980"
+      "key": "6834b785cae7e0253551c96f97678555737a7ea2fddf554aae48e9af98d5e7b9"
     },
     "2022/haskell/01/1": {
       "status": "pass",
-      "key": "cdace9d868bc54c193b516cc82731a9536b3f6ae2a44aa06bcde4247538064ff"
+      "key": "82e41c11dd9029104b1fcf8bf31d9dccadfb01978f2e727fcce80eafe687b734"
     },
     "2022/haskell/01/2": {
       "status": "pass",
-      "key": "634162fd68f48d6907465a824acf0e1e8cba52845c94519c27011da4dc092027"
+      "key": "36c363bb04d948ed7f7a8f1bee7aabbea0defac08cd306fe02836ad1951a8f93"
     },
     "2022/haskell/02/1": {
       "status": "pass",
-      "key": "234bf84ed1f7215234635ac02b68e50b3ecbdbe0df16f20616a1565326bc61e5"
+      "key": "22315256c4c47ae887d4bb9e2c5f513d0f64f30c8b95a68dce52a444a550cec0"
     },
     "2022/haskell/02/2": {
       "status": "pass",
-      "key": "b06adf7dda2e3cb803c34fa2676e723fb785b042d70eb493f3419b4b77a6d73c"
+      "key": "afe1caeca6d6e95222a95f347cb9b457a804806ba53dc3ae928ba70a14185fb8"
     },
     "2022/haskell/03/1": {
       "status": "pass",
-      "key": "a5eb2a4f242e1e95c9e22f2242dad2f2258b39dac9a499686dfe6cff3a7b0059"
+      "key": "30f69a3c2d0a44b0bbf3d20e9da5a85963e08058bbb7299dc2e79eb3dcc9950e"
     },
     "2022/haskell/03/2": {
       "status": "pass",
-      "key": "9883adce7716199953a717bbf052a0b3c9c5c856ef705e425f3e2d86747d5f46"
+      "key": "da25bc945e43823661a0e76ec5b1ce7d69ffe1c58a91e86d94b41f05c0e407f6"
     },
     "2022/haskell/04/1": {
       "status": "pass",
-      "key": "a2b4ab5d5a65e0e553b9acde0313ed9812bf742ca7861776291ed8ca0b9414a2"
+      "key": "a4b730b649c5b325e160f29e2a0f22421533afbce30bea643dc241d37ed66dd5"
     },
     "2022/haskell/04/2": {
       "status": "pass",
-      "key": "4dc381ad659c4950b93068f1b2c9016d1674199b4b5f9cd3106f78b47149d0b4"
+      "key": "4bd569ad82ae9775197b6b450c3290ab1badea2da1f1af88a8e808a7e9dcea6f"
     },
     "2022/haskell/05/1": {
       "status": "fail",
-      "key": "36deb295bb254c3f46b7f803782cb3d4cbf71c19f7dc0287f2fa33419132bdef"
+      "key": "3178a6daef5607fb7ced9bc99c0e8be79d4dba23fc28202cf64a39a75aad72ed"
     },
     "2022/haskell/05/2": {
       "status": "fail",
-      "key": "fa4f3c3fe26ace23abdcce566d8c26f5b00aae053c1c85ec12388f4afa9e4c08"
+      "key": "c924651976cbe894af03fced260217b3de4c4483f463f728d32655edca8a41a3"
     },
     "2022/haskell/06/1": {
       "status": "pass",
-      "key": "904e1cca4201ec00be740ae116acda3f71efc142eda1ab24b240f93884e4ca4c"
+      "key": "2315b312b9afe07eb3e882fb8d2b5795d1ae05eca1820f1e0821be49f4c5d228"
     },
     "2022/haskell/06/2": {
       "status": "pass",
-      "key": "a3f62e5908e368ffdb7b9213c17f6b22835e77180c0ca376f7e08acaa5cddf99"
+      "key": "8ddf580c52c69ea5aee569075c99d8a247aa5cf5b4b02722950811b3c6ee7baf"
     },
     "2023/haskell/07/1": {
       "status": "pass",
-      "key": "3c295779eb4f602a34d5ec813c0f6d93c85d451ea3861e7682478fa1d52590d5"
+      "key": "d9c87d6b8ad9b46ccb7923f4f97fcd71c6f8bb31e683852e01ab2d4c876db93a"
     },
     "2023/haskell/07/2": {
       "status": "pass",
-      "key": "476bb5c36441ce123d0fb95f167e51c728c01201f2983ea6401b4046353c9ba8"
+      "key": "4675814708a9dbbf80d7c21644f11ba426f7129485c2676d26ccf65320cd338c"
     },
     "2023/rust/01/1": {
       "status": "pass",
