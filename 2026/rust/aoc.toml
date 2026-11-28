@@ -1,0 +1,13 @@
+language = "rust"
+image = "docker.io/library/rust:1.100.1-slim@sha256:24516ae4487ab804e3db145c93f7240e58e225587ab9b7c62ea31a218727bf67"
+discover = "{dd}/part{part}/Cargo.toml"
+build = "cargo install --quiet --locked --force --path {dd}/part{part} --root {cache}/out/{dd}-{part} --target-dir {cache}/target/{dd}-{part}"
+run = "{cache}/out/{dd}-{part}/bin/*"
+sources = "{dd}/part{part}"
+
+[env]
+CARGO_HOME = "{cache}/cargo-home"
+
+[new]
+template = "template"
+command = "cargo init --quiet --vcs none --name part{part} {dd}/part{part} && cargo generate-lockfile --quiet --manifest-path {dd}/part{part}/Cargo.toml"
