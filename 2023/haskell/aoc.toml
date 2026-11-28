@@ -1,6 +1,6 @@
 language = "haskell"
-dockerfile = "Dockerfile"
+image = "docker.io/library/haskell:9.6.3@sha256:b9b9a9571466e025db499a077e3e8ce26934701713a5c5b7128507df5b529df1"
 discover = "day{day}/"
-build = "cd day{day} && stack build --copy-bins --local-bin-path {cache}/bin/day{day}"
+build = "mkdir -p {cache}/bin/day{day} && ghc -O2 -outputdir {cache}/obj/day{day}-{part} -o {cache}/bin/day{day}/part{part} day{day}/src/part{part}.hs"
 run = "{cache}/bin/day{day}/part{part}"
 sources = "day{day}"

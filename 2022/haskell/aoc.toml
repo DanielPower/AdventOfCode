@@ -1,6 +1,6 @@
 # Day 7 exists in src/ but isn't wired into Main, so days are listed explicitly.
 language = "haskell"
-dockerfile = "Dockerfile"
+image = "docker.io/library/haskell:9.4.7@sha256:9cf51a755e3c8646dbfef84abb750bda3672258bdb375085e2db11f18c7c5e05"
 days = [1, 2, 3, 4, 5, 6]
-build = "stack build --copy-bins --local-bin-path {cache}/bin"
-run = "{cache}/bin/AdventOfCode2021Haskell-exe {day} {part}"
+build = "ghc -O2 -threaded -rtsopts -with-rtsopts=-N -isrc -iapp -outputdir {cache}/obj -o {cache}/aoc app/Main.hs"
+run = "{cache}/aoc {day} {part}"

@@ -4,7 +4,7 @@ module Day7
   )
 where
 
-import Data.HashMap (Map)
+import Data.Map (Map)
 
 data Instruction = Cd String | Dir String | Ls deriving (Show)
 
