@@ -1,5 +1,3 @@
--- The two functions these solutions used from the `split` package, so they
--- build with GHC alone.
 module Data.List.Split (splitWhen, chunksOf) where
 
 splitWhen :: (a -> Bool) -> [a] -> [[a]]
