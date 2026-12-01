@@ -496,6 +496,14 @@
     "2025/rust/07/2": {
       "status": "pass",
       "key": "1f586352c4b9da2b9f70fd690b2e7f11ea608d6f0022373943f5f93a1a4206c4"
+    },
+    "2026/rust/01/1": {
+      "status": "pass",
+      "key": "cbbe0117b7dd53b7dd543f169c05c1267f643f454c55a74dc79e5db028387f6d"
+    },
+    "2026/rust/01/2": {
+      "status": "pass",
+      "key": "96c9789c49245f09cbaf4b12b5b42348ef7a198cfb545b0dcaa06157ae3700bb"
     }
   }
 }
