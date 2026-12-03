@@ -18,7 +18,9 @@ directory name is its id, so a year can have several (`rust`, `rust-simd`,
 * The puzzle input arrives on **stdin**. `AOC_YEAR`, `AOC_DAY` and `AOC_PART`
   are also set.
 * The answer is the **last non-empty line of stdout**, so debug output printed
-  before it is fine. stderr is free-form.
+  before it is fine. stderr is free-form, and the place for debug output:
+  `cargo aoc run` shows it as it's printed, and `cargo aoc test --stderr`
+  under each result.
 * Exit with status 0.
 * Runs have **no network access**, read-only source, an 8 GB memory limit and a
   timeout (60s by default).
@@ -106,8 +108,12 @@ cargo aoc new 2025 8 2               # ...and part 2 (--impl ID if the year has 
 cargo aoc test 2025/7                # build, run and check day 7 (all implementations)
 cargo aoc test 2025 --impl rust      # one implementation
 cargo aoc test 2025/7/2 --examples   # against the examples instead of the real input
+cargo aoc test 2025/7/2 --example 2  # ...just one, by number or name
+cargo aoc test 2025/7 --stderr       # show each solution's stderr under its result
 cargo aoc run 2025 7 1               # print the answer (checks it if one is recorded)
 cargo aoc run 2025 7 1 --input -     # ...on input from stdin
+cargo aoc run 2025 7 1 --example 1   # ...on an example, checking its answer
+cargo aoc examples 2025              # list the examples (--json for editors)
 cargo aoc run 2025 7 1 --native      # use the host toolchain: fast, not reproducible
 cargo aoc build --since main         # build implementations changed since a git ref
 cargo aoc fetch 2025 7               # download input + your submitted answers
@@ -156,11 +162,35 @@ commits and pushes the private data repository itself.
    run `cargo aoc fetch 2026 8` to record that answer.
 
 **Test cases:** example inputs come from the puzzle text, so they live in the
-data repository as well. Add `.aoc-data/2026/08/1.txt` and an `examples.toml`
-with the expected answers (see [Puzzle data](#puzzle-data)), then run
-`cargo aoc test 2026/8 --examples`. They're committed and pushed with the next
-sync, at the latest when you next push. Use `--input FILE` (or `-` for stdin) with
-`cargo aoc run` for one-off inputs.
+data repository as well, in `.aoc-data/2026/08/examples.toml`. Write each
+example's input in place, with its expected answers:
+
+```toml
+[[example]]
+text = '''
+1abc2
+pqr3stu8vwx
+'''
+part1 = "142"
+
+[[example]]
+name = "overlapping words"   # shown in results; "example 2" otherwise
+text = '''
+eightwothree
+'''
+part2 = "83"
+
+[[example]]
+input = "big.txt"            # or a file next to examples.toml
+part1 = "4361"
+```
+
+`'''` strings are TOML's literal multi-line strings: backslashes and quotes
+are kept as written, the newline after the opening `'''` is dropped, and the
+last one is kept, as in an input file. Leave out a part until you know its
+answer. Then run `cargo aoc test 2026/8 --examples`. They're committed and
+pushed with the next sync, at the latest when you next push. Use `--input FILE`
+(or `-` for stdin) with `cargo aoc run` for one-off inputs.
 
 **Pushing:** commit the solution (for Rust, its `Cargo.toml`, `Cargo.lock` and
 `src/`) and `git push`.
@@ -182,8 +212,8 @@ live in a separate **private** repository, laid out as:
 ```
 <year>/<dd>/input.txt
 <year>/<dd>/answers.toml     part1 = "1234"  part2 = "5678"
-<year>/<dd>/examples.toml    [[example]]  input = "1.txt"  part1 = "..."   (optional)
-<year>/<dd>/1.txt            example inputs (optional)
+<year>/<dd>/examples.toml    [[example]]  text = '''...'''  part1 = "..."   (optional)
+<year>/<dd>/*.txt            example inputs kept in files, as input = "1.txt" (optional)
 ```
 
 For "read the letters off the ASCII art" puzzles, use `part2_output = """..."""`

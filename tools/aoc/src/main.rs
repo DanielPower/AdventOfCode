@@ -13,6 +13,7 @@ mod pool;
 mod readme;
 mod results;
 mod scaffold;
+mod signals;
 mod sync;
 
 use anyhow::{Context, Result, bail};
@@ -71,8 +72,12 @@ enum Cmd {
         #[arg(long = "impl")]
         imp: Option<String>,
         /// Input file, or `-` for stdin (default: the input in the data directory)
-        #[arg(long)]
+        #[arg(long, conflicts_with = "example")]
         input: Option<PathBuf>,
+        /// Run on one of the day's examples (examples.toml), by number or name,
+        /// and check the example's answer
+        #[arg(long, value_name = "N|NAME")]
+        example: Option<String>,
         /// Use the host's toolchain instead of the container (fast, not reproducible)
         #[arg(long)]
         native: bool,
@@ -86,6 +91,12 @@ enum Cmd {
         /// Check against the example inputs (examples.toml) instead
         #[arg(long)]
         examples: bool,
+        /// Only this example, by number or name (implies --examples)
+        #[arg(long, value_name = "N|NAME")]
+        example: Option<String>,
+        /// Show each solution's stderr under its result
+        #[arg(long, conflicts_with = "ci")]
+        stderr: bool,
         /// Skip solutions whose results.json entry is still current
         #[arg(long)]
         changed: bool,
@@ -95,6 +106,14 @@ enum Cmd {
         /// CI mode: never print answers, outputs or stderr; mask answers in GitHub logs
         #[arg(long)]
         ci: bool,
+    },
+    /// List the examples in the data directory (examples.toml)
+    Examples {
+        /// YEAR or YEAR/DAY (default: everything)
+        selector: Option<Selector>,
+        /// As JSON, for editors: [{ year, day, examples: [{ index, name, parts }], error }]
+        #[arg(long)]
+        json: bool,
     },
     /// Download inputs and your submitted answers into the data directory
     Fetch {
@@ -201,6 +220,8 @@ impl SelectArgs {
 }
 
 fn main() -> ExitCode {
+    // First, before any thread starts (see signals::install).
+    signals::install();
     match run(Cli::parse()) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::FAILURE,
@@ -268,6 +289,7 @@ fn run(cli: Cli) -> Result<bool> {
             part,
             imp,
             input,
+            example,
             native,
         } => {
             let impls = manifest::load_all(&ctx.root)?;
@@ -279,12 +301,18 @@ fn run(cli: Cli) -> Result<bool> {
                 (year, Solution { day, part }),
                 imp.as_deref(),
                 input,
+                example.as_deref(),
             )
+        }
+        Cmd::Examples { selector, json } => {
+            data::list_examples(&ctx, selector.unwrap_or_default(), json).map(|_| true)
         }
         Cmd::Test {
             select,
             exec,
             examples,
+            example,
+            stderr,
             changed,
             save,
             ci,
@@ -299,7 +327,9 @@ fn run(cli: Cli) -> Result<bool> {
                 jobs: exec.jobs.unwrap_or_else(pool::default_jobs),
                 ci,
                 changed,
-                examples,
+                examples: examples || example.is_some(),
+                example,
+                stderr,
                 save,
             };
             pipeline::test(&ctx, &engine, &impls, work, &opts)

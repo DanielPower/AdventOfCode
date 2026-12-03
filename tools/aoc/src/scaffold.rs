@@ -136,6 +136,7 @@ pub fn new_solution(ctx: &Ctx, engine: &Engine, impls: &[Impl], o: &NewOpts) -> 
                 phase: Phase::Build,
                 stdin: None,
                 timeout: BUILD_TIMEOUT,
+                live_stderr: false,
             })?;
             if !out.ok() {
                 eprintln!(

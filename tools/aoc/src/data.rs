@@ -8,7 +8,7 @@
 //! ```
 
 use crate::ctx::Ctx;
-use crate::model::{days_in_year, parts_for_day};
+use crate::model::{Selector, days_in_year, parts_for_day};
 use crate::sync;
 use anyhow::{Context, Result, bail};
 use regex::Regex;
@@ -116,12 +116,21 @@ struct ExamplesFile {
     example: Vec<ExampleEntry>,
 }
 
+/// One `[[example]]`. Its input is a file in the day's folder (`input`), or
+/// written in place (`text`, usually a `'''...'''` literal string, so
+/// backslashes and quotes stay as they are). The answer keys are listed here
+/// rather than flattened from [`Answers`]: serde doesn't reliably reject
+/// unknown keys through `flatten`, and a typo like `part_1` should be an error.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct ExampleEntry {
-    input: String,
-    #[serde(flatten)]
-    answers: Answers,
+    name: Option<String>,
+    input: Option<String>,
+    text: Option<String>,
+    part1: Option<String>,
+    part2: Option<String>,
+    part1_output: Option<String>,
+    part2_output: Option<String>,
 }
 
 pub fn day_dir(ctx: &Ctx, year: u16, day: u8) -> PathBuf {
@@ -164,17 +173,150 @@ pub fn examples(ctx: &Ctx, year: u16, day: u8) -> Result<Vec<Example>> {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(vec![]),
         Err(e) => return Err(e).with_context(|| format!("reading {}", path.display())),
     };
-    let file: ExamplesFile =
-        toml::from_str(&text).with_context(|| format!("parsing {}", path.display()))?;
+    parse_examples(&text, &dir).with_context(|| format!("in {}", path.display()))
+}
+
+/// One of a day's examples, by its number (from 1, in the file's order) or
+/// its name (`name`, or the file of `input`).
+pub fn example(ctx: &Ctx, year: u16, day: u8, which: &str) -> Result<Example> {
+    let examples = examples(ctx, year, day)?;
+    if examples.is_empty() {
+        bail!("{year} day {day} has no examples (examples.toml)");
+    }
+    let found = match which.parse::<usize>() {
+        Ok(n) => examples.into_iter().nth(n.wrapping_sub(1)),
+        Err(_) => examples.into_iter().find(|e| e.name == which),
+    };
+    found.with_context(|| format!("{year} day {day} has no example {which:?}"))
+}
+
+/// Whether example number `index` (from 1) named `name` is `which` (see
+/// [`example`]).
+pub fn is_example(index: usize, name: &str, which: &str) -> bool {
+    match which.parse::<usize>() {
+        Ok(n) => n == index,
+        Err(_) => name == which,
+    }
+}
+
+/// `aoc examples`: the examples of every day the selector matches, as lines
+/// or as JSON for editors. A day whose examples.toml can't be read is listed
+/// with its error rather than stopping the listing.
+pub fn list_examples(ctx: &Ctx, sel: Selector, json: bool) -> Result<()> {
+    let mut days = Vec::new();
+    for year in numbered_dirs(&ctx.data_dir) {
+        if !sel.matches_year(year as u16) {
+            continue;
+        }
+        for day in numbered_dirs(&ctx.data_dir.join(year.to_string())) {
+            if sel.day.is_some_and(|d| u32::from(d) != day) {
+                continue;
+            }
+            let (year, day) = (year as u16, day as u8);
+            if !day_dir(ctx, year, day).join("examples.toml").exists() {
+                continue;
+            }
+            let (examples, error) = match examples(ctx, year, day) {
+                Ok(list) => (list, None),
+                Err(e) => (Vec::new(), Some(format!("{e:#}"))),
+            };
+            let examples: Vec<serde_json::Value> = examples
+                .iter()
+                .enumerate()
+                .map(|(i, e)| {
+                    let parts: Vec<u8> = [1, 2]
+                        .into_iter()
+                        .filter(|&p| e.answers.expected(p).is_some())
+                        .collect();
+                    serde_json::json!({ "index": i + 1, "name": e.name, "parts": parts })
+                })
+                .collect();
+            days.push(serde_json::json!({ "year": year, "day": day, "examples": examples, "error": error }));
+        }
+    }
+    if json {
+        println!("{}", serde_json::to_string(&days)?);
+        return Ok(());
+    }
+    for d in &days {
+        if let Some(err) = d["error"].as_str() {
+            println!(
+                "{}/{:02}  error: {err}",
+                d["year"],
+                d["day"].as_u64().unwrap_or(0)
+            );
+        }
+        for e in d["examples"].as_array().into_iter().flatten() {
+            let parts: Vec<String> = e["parts"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|p| format!("part {p}"))
+                .collect();
+            println!(
+                "{}/{:02}  {}  {}  ({})",
+                d["year"],
+                d["day"].as_u64().unwrap_or(0),
+                e["index"],
+                e["name"].as_str().unwrap_or(""),
+                if parts.is_empty() {
+                    "no answers yet".to_string()
+                } else {
+                    parts.join(", ")
+                }
+            );
+        }
+    }
+    Ok(())
+}
+
+/// The numbers of the folders in `dir` named by a number (years, days).
+fn numbered_dirs(dir: &Path) -> Vec<u32> {
+    let mut found: Vec<u32> = std::fs::read_dir(dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.path().is_dir())
+        .filter_map(|e| e.file_name().to_str()?.parse().ok())
+        .collect();
+    found.sort();
+    found
+}
+
+/// The examples in an examples.toml's `text`, reading `input` files from `dir`.
+fn parse_examples(text: &str, dir: &Path) -> Result<Vec<Example>> {
+    let file: ExamplesFile = toml::from_str(text).context("parsing")?;
     file.example
         .into_iter()
-        .map(|e| {
-            let input = std::fs::read(dir.join(&e.input))
-                .with_context(|| format!("reading example {}", e.input))?;
+        .enumerate()
+        .map(|(i, e)| {
+            let (name, input) = match (e.input, e.text) {
+                (Some(file), None) => {
+                    let input = std::fs::read(dir.join(&file))
+                        .with_context(|| format!("reading example {file}"))?;
+                    (e.name.unwrap_or(file), input)
+                }
+                (None, Some(text)) => (
+                    e.name.unwrap_or_else(|| format!("example {}", i + 1)),
+                    text.into_bytes(),
+                ),
+                (Some(_), Some(_)) => {
+                    bail!("example {} has both `input` and `text`: keep one", i + 1)
+                }
+                (None, None) => bail!(
+                    "example {} needs its input: `text = '''...'''` or `input = \"file.txt\"`",
+                    i + 1
+                ),
+            };
             Ok(Example {
-                name: e.input,
+                name,
                 input,
-                answers: e.answers,
+                answers: Answers {
+                    part1: e.part1,
+                    part2: e.part2,
+                    part1_output: e.part1_output,
+                    part2_output: e.part2_output,
+                },
             })
         })
         .collect()
@@ -416,6 +558,61 @@ mod tests {
         assert!(Expected::Answer("42".into()).matches(b"debug: 1\ndebug: 2\n42\n\n"));
         assert!(!Expected::Answer("42".into()).matches(b"42\ndebug after\n"));
         assert!(Expected::Output("#..#\n#..#".into()).matches(b"\n#..#  \n#..#\n"));
+    }
+
+    #[test]
+    fn inline_and_file_examples() {
+        let dir = std::env::temp_dir().join(format!("aoc-examples-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("1.txt"), "from a file\n").unwrap();
+        let toml = r#"
+[[example]]
+input = "1.txt"
+part1 = "1"
+
+[[example]]
+text = '''
+#.\.#
+"x"
+'''
+part2 = "2"
+
+[[example]]
+name = "edge case"
+text = "5"
+part1 = "3"
+"#;
+        let ex = parse_examples(toml, &dir).unwrap();
+        assert_eq!(ex.len(), 3);
+        assert_eq!(
+            (ex[0].name.as_str(), ex[0].input.as_slice()),
+            ("1.txt", &b"from a file\n"[..])
+        );
+        // A literal string keeps backslashes and quotes, drops the newline
+        // after its opening quotes, and keeps the last one, like a file.
+        assert_eq!(
+            (ex[1].name.as_str(), ex[1].input.as_slice()),
+            ("example 2", &b"#.\\.#\n\"x\"\n"[..])
+        );
+        assert_eq!(ex[1].answers.part2.as_deref(), Some("2"));
+        assert!(ex[1].answers.part1.is_none());
+        assert_eq!(ex[2].name, "edge case");
+
+        let err = |t: &str| format!("{:#}", parse_examples(t, &dir).err().unwrap());
+        assert!(err("[[example]]\npart1 = \"1\"").contains("needs its input"));
+        assert!(err("[[example]]\ninput = \"1.txt\"\ntext = \"x\"").contains("both"));
+        assert!(err("[[example]]\ntext = \"x\"\npart_1 = \"1\"").contains("part_1"));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn picks_examples_by_number_or_name() {
+        assert!(is_example(2, "example 2", "2"));
+        assert!(!is_example(1, "example 1", "2"));
+        assert!(is_example(3, "big grid", "big grid"));
+        assert!(!is_example(3, "big grid", "big"));
+        // A name made of digits is taken as a number.
+        assert!(!is_example(1, "42", "42"));
     }
 
     #[test]

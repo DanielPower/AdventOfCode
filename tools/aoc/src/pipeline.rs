@@ -8,7 +8,7 @@ use crate::results::{self, Entry, Keyer, Status, Store};
 use crate::sync;
 use anyhow::{Context, Result, bail};
 use std::collections::{BTreeMap, HashMap};
-use std::io::{Read, Write};
+use std::io::Read;
 use std::path::PathBuf;
 use std::process::Command;
 use std::time::Duration;
@@ -181,6 +181,7 @@ pub fn build(engine: &Engine, impls: &[Impl], work: &Work, jobs: usize) -> Built
             phase: Phase::Build,
             stdin: None,
             timeout: BUILD_TIMEOUT,
+            live_stderr: false,
         });
         match &result {
             Ok(o) if o.ok() => eprintln!("   built {label} ({})", fmt_duration(o.elapsed)),
@@ -211,6 +212,10 @@ pub struct TestOpts {
     /// Skip solutions whose cache key matches results.json.
     pub changed: bool,
     pub examples: bool,
+    /// Only this example (by number or name); implies `examples`.
+    pub example: Option<String>,
+    /// Show each solution's stderr under its result (never in CI mode).
+    pub stderr: bool,
     pub save: bool,
 }
 
@@ -275,7 +280,12 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
             if o.examples {
                 let examples = data::examples(ctx, imp.year, sol.day)?;
                 let mut any = false;
-                for ex in examples {
+                for (n, ex) in examples.into_iter().enumerate() {
+                    if let Some(which) = &o.example
+                        && !data::is_example(n + 1, &ex.name, which)
+                    {
+                        continue;
+                    }
                     if let Some(expected) = ex.answers.expected(sol.part) {
                         any = true;
                         cases.push(Case {
@@ -289,7 +299,11 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
                     }
                 }
                 if !any {
-                    records.push(no_data("no examples"));
+                    let why = match &o.example {
+                        Some(which) => format!("no example {which:?} for this part"),
+                        None => "no examples".to_string(),
+                    };
+                    records.push(no_data(&why));
                 }
                 continue;
             }
@@ -376,6 +390,7 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
             phase: Phase::Run,
             stdin: Some(&c.input),
             timeout,
+            live_stderr: false,
         });
         let out = match run {
             Ok(out) => out,
@@ -389,7 +404,15 @@ pub fn test(ctx: &Ctx, engine: &Engine, impls: &[Impl], work: Work, o: &TestOpts
             }
         };
         let status = classify(&out, c.expected.as_ref());
-        report(&name, status, &out, c.expected.as_ref(), timeout, o.ci);
+        report(
+            &name,
+            status,
+            &out,
+            c.expected.as_ref(),
+            timeout,
+            o.ci,
+            o.stderr,
+        );
         status
     });
 
@@ -451,6 +474,7 @@ fn report(
     expected: Option<&Expected>,
     timeout: Duration,
     ci: bool,
+    show_stderr: bool,
 ) {
     let time = fmt_duration(out.elapsed);
     let mut msg = match status {
@@ -477,7 +501,8 @@ fn report(
                 msg += &format!("\n      expected: {exp}\n      got:      {shown}");
             }
             Status::NoData => msg += &format!("\n      output: {shown}"),
-            Status::RuntimeError | Status::Timeout => {
+            // Shown below in full when asked for.
+            Status::RuntimeError | Status::Timeout if !show_stderr => {
                 let tail = out.stderr_tail(15);
                 if !tail.is_empty() {
                     msg += &format!("\n{}", indent(&tail));
@@ -485,11 +510,38 @@ fn report(
             }
             _ => {}
         }
+        if show_stderr {
+            msg += &stderr_section(out);
+        }
     }
     println!("{msg}");
 }
 
-/// `aoc run`: build and run one solution, printing its raw output.
+/// A solution's stderr under its result line (`test --stderr`): its last
+/// [`STDERR_LINES`] lines, indented, saying how many came before.
+const STDERR_LINES: usize = 200;
+
+fn stderr_section(out: &Outcome) -> String {
+    let text = String::from_utf8_lossy(&out.stderr);
+    let lines: Vec<&str> = text.lines().collect();
+    if lines.iter().all(|l| l.trim().is_empty()) {
+        return String::new();
+    }
+    let mut s = String::from("\n      stderr:");
+    let skipped = lines.len().saturating_sub(STDERR_LINES);
+    if skipped > 0 || out.stderr_cut.is_some() {
+        s += &format!("\n        … {skipped}+ earlier lines not shown …");
+    }
+    for line in &lines[skipped..] {
+        s += "\n        ";
+        s += line;
+    }
+    s
+}
+
+/// `aoc run`: build and run one solution, printing its raw output. Its
+/// stderr is shown as it comes, so debug output from a long run shows while
+/// it runs; stdout, where the answer is, comes at the end.
 pub fn run_one(
     ctx: &Ctx,
     engine: &Engine,
@@ -497,6 +549,7 @@ pub fn run_one(
     sol: (u16, Solution),
     imp_filter: Option<&str>,
     input: Option<PathBuf>,
+    example: Option<&str>,
 ) -> Result<bool> {
     let (year, sol) = sol;
     let candidates: Vec<usize> = impls
@@ -519,17 +572,24 @@ pub fn run_one(
         ),
     };
     let imp = &impls[i];
-    let (bytes, expected) = match input.as_deref() {
-        Some(p) if p.as_os_str() == "-" => {
+    let mut against = "recorded answer";
+    let (bytes, expected) = match (input.as_deref(), example) {
+        (Some(_), Some(_)) => bail!("give --input or --example, not both"),
+        (None, Some(which)) => {
+            let ex = data::example(ctx, year, sol.day, which)?;
+            against = "the example's answer";
+            (ex.input, ex.answers.expected(sol.part))
+        }
+        (Some(p), None) if p.as_os_str() == "-" => {
             let mut b = Vec::new();
             std::io::stdin().read_to_end(&mut b)?;
             (b, None)
         }
-        Some(p) => (
+        (Some(p), None) => (
             std::fs::read(p).with_context(|| format!("reading {}", p.display()))?,
             None,
         ),
-        None => match data_input_refreshed(ctx, year, sol)? {
+        (None, None) => match data_input_refreshed(ctx, year, sol)? {
             Some(b) => (b, data::answers(ctx, year, sol.day)?.expected(sol.part)),
             None => bail!(
                 "no input for {year}/{:02}: pass --input FILE or run `cargo aoc fetch {year} {}`",
@@ -550,13 +610,17 @@ pub fn run_one(
         phase: Phase::Run,
         stdin: Some(&bytes),
         timeout: imp.run_timeout(sol.day)?,
+        live_stderr: true,
     })?;
-    std::io::stderr().write_all(&out.stderr)?;
-    std::io::stdout().write_all(&out.stdout)?;
+    // Stderr was shown as it came (live_stderr).
+    if let Some(cut) = out.stderr_cut {
+        eprintln!("[… {} bytes of stderr were not kept]", cut.skipped);
+    }
+    out.write_stdout(&mut std::io::stdout())?;
     let verdict = match (&out.exit, &expected) {
-        (Exit::Code(0), Some(e)) if e.matches(&out.stdout) => " · matches recorded answer ✅",
-        (Exit::Code(0), Some(_)) => " · does not match recorded answer ❌",
-        _ => "",
+        (Exit::Code(0), Some(e)) if e.matches(&out.stdout) => format!(" · matches {against} ✅"),
+        (Exit::Code(0), Some(_)) => format!(" · does not match {against} ❌"),
+        _ => String::new(),
     };
     eprintln!(
         "[{} {sol}: {} in {}{verdict}]",

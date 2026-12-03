@@ -4,6 +4,7 @@
 use crate::ctx::Ctx;
 use crate::manifest::Impl;
 use crate::model::Solution;
+use crate::signals::{self, Running};
 use anyhow::{Context, Result, bail};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -32,6 +33,9 @@ pub struct Exec<'a> {
     pub phase: Phase,
     pub stdin: Option<&'a [u8]>,
     pub timeout: Duration,
+    /// Also copy the process's stderr to ours as it arrives (`aoc run`), so
+    /// debug output from a long run shows while it runs. It's captured too.
+    pub live_stderr: bool,
 }
 
 #[derive(Debug)]
@@ -43,15 +47,111 @@ pub enum Exit {
 
 pub struct Outcome {
     pub exit: Exit,
+    /// What the process printed, within limits: see [`Captured`].
     pub stdout: Vec<u8>,
     pub stderr: Vec<u8>,
+    /// Where output was left out of `stdout` / `stderr`, and how much.
+    pub stdout_cut: Option<Cut>,
+    pub stderr_cut: Option<Cut>,
     /// Wall-clock time, including container start-up.
     pub elapsed: Duration,
+}
+
+/// How much of each stream is kept: its first and its last bytes. A solution
+/// printing in a loop until its timeout can write tens of GB (33 GB in ten
+/// seconds, measured), which would otherwise all be held in memory and then
+/// printed. The answer is the last non-empty line, so it's in the tail.
+const KEEP_HEAD: usize = 1 << 20;
+const KEEP_TAIL: usize = 1 << 20;
+
+/// Output left out of a stream: `skipped` bytes after its first `at`.
+#[derive(Clone, Copy, Debug)]
+pub struct Cut {
+    pub at: usize,
+    pub skipped: u64,
+}
+
+/// A stream read to its end, keeping its first [`KEEP_HEAD`] and last
+/// [`KEEP_TAIL`] bytes.
+struct Captured {
+    bytes: Vec<u8>,
+    cut: Option<Cut>,
+}
+
+fn capture(mut pipe: impl Read, live: bool) -> Captured {
+    let mut head = Vec::new();
+    let mut tail: Vec<u8> = Vec::new();
+    let mut skipped: u64 = 0;
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        let n = match pipe.read(&mut buf) {
+            Ok(0) => break,
+            Ok(n) => n,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(_) => break,
+        };
+        let mut chunk = &buf[..n];
+        if live {
+            let mut err = std::io::stderr().lock();
+            let _ = err.write_all(chunk);
+            let _ = err.flush();
+        }
+        if head.len() < KEEP_HEAD {
+            let take = (KEEP_HEAD - head.len()).min(chunk.len());
+            head.extend_from_slice(&chunk[..take]);
+            chunk = &chunk[take..];
+        }
+        tail.extend_from_slice(chunk);
+        // Drop from the front only now and then, so it's linear overall.
+        if tail.len() > 2 * KEEP_TAIL {
+            let drop = tail.len() - KEEP_TAIL;
+            tail.drain(..drop);
+            skipped += drop as u64;
+        }
+    }
+    if tail.len() > KEEP_TAIL {
+        let drop = tail.len() - KEEP_TAIL;
+        tail.drain(..drop);
+        skipped += drop as u64;
+    }
+    let at = head.len();
+    head.extend_from_slice(&tail);
+    Captured {
+        bytes: head,
+        cut: (skipped > 0).then_some(Cut { at, skipped }),
+    }
+}
+
+/// Write a captured stream, saying where output was left out.
+fn write_cut(w: &mut impl Write, bytes: &[u8], cut: Option<Cut>) -> std::io::Result<()> {
+    let Some(Cut { at, skipped }) = cut else {
+        return w.write_all(bytes);
+    };
+    let (head, tail) = bytes.split_at(at);
+    w.write_all(head)?;
+    if !head.ends_with(b"\n") {
+        w.write_all(b"\n")?;
+    }
+    writeln!(w, "… {} of output not shown …", fmt_bytes(skipped))?;
+    w.write_all(tail)
+}
+
+fn fmt_bytes(n: u64) -> String {
+    match n {
+        n if n >= 1 << 30 => format!("{:.1} GB", n as f64 / (1u64 << 30) as f64),
+        n if n >= 1 << 20 => format!("{:.1} MB", n as f64 / (1u64 << 20) as f64),
+        n => format!("{:.1} KB", n as f64 / 1024.0),
+    }
 }
 
 impl Outcome {
     pub fn ok(&self) -> bool {
         matches!(self.exit, Exit::Code(0))
+    }
+
+    /// Print stdout as captured, with a note where output was left out.
+    pub fn write_stdout(&self, w: &mut impl Write) -> std::io::Result<()> {
+        write_cut(w, &self.stdout, self.stdout_cut)
     }
 
     pub fn stderr_tail(&self, n: usize) -> String {
@@ -126,17 +226,27 @@ impl Engine<'_> {
         #[cfg(unix)]
         std::os::unix::process::CommandExt::process_group(&mut cmd, 0);
         let start = Instant::now();
-        let (exit, stdout, stderr) = drive(cmd, job.stdin, job.timeout, |child| {
-            // Kill the whole process group, not just `sh`.
-            let _ = Command::new("kill")
-                .args(["-KILL", "--", &format!("-{}", child.id())])
-                .status();
-            let _ = child.kill();
-        })?;
+        let running = |child: &Child| Running::Group(child.id());
+        let (exit, out, err) = drive(
+            cmd,
+            job.stdin,
+            job.timeout,
+            running,
+            |child| {
+                // Kill the whole process group, not just `sh`.
+                let _ = Command::new("kill")
+                    .args(["-KILL", "--", &format!("-{}", child.id())])
+                    .status();
+                let _ = child.kill();
+            },
+            job.live_stderr,
+        )?;
         Ok(Outcome {
             exit,
-            stdout,
-            stderr,
+            stdout: out.bytes,
+            stderr: err.bytes,
+            stdout_cut: out.cut,
+            stderr_cut: err.cut,
             elapsed: start.elapsed(),
         })
     }
@@ -213,26 +323,40 @@ impl Engine<'_> {
         let mut cmd = Command::new(rt);
         cmd.args(&args);
         let start = Instant::now();
-        let (exit, stdout, stderr) = drive(cmd, job.stdin, job.timeout, |child| {
-            // Killing the client does not stop the container; kill it by name.
-            let _ = Command::new(rt)
-                .args(["kill", &name])
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .status();
-            let _ = child.kill();
-        })?;
+        let running = |child: &Child| Running::Container {
+            runtime: rt.to_string(),
+            name: name.clone(),
+            client: child.id(),
+        };
+        let (exit, out, err) = drive(
+            cmd,
+            job.stdin,
+            job.timeout,
+            running,
+            |child| {
+                // Killing the client does not stop the container; kill it by name.
+                let _ = Command::new(rt)
+                    .args(["kill", &name])
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .status();
+                let _ = child.kill();
+            },
+            job.live_stderr,
+        )?;
         let elapsed = start.elapsed();
         if let Exit::Code(125) = exit {
             bail!(
                 "{rt} could not start the container: {}",
-                String::from_utf8_lossy(&stderr).trim()
+                String::from_utf8_lossy(&err.bytes).trim()
             );
         }
         Ok(Outcome {
             exit,
-            stdout,
-            stderr,
+            stdout: out.bytes,
+            stderr: err.bytes,
+            stdout_cut: out.cut,
+            stderr_cut: err.cut,
             elapsed,
         })
     }
@@ -384,13 +508,17 @@ pub fn dockerfile_key(dir: &Path, dockerfile: &str) -> Result<String> {
 }
 
 /// Spawn `cmd`, feed stdin, drain stdout/stderr concurrently (so a chatty
-/// process can't deadlock on a full pipe), and enforce the timeout.
+/// process can't deadlock on a full pipe), and enforce the timeout. While it
+/// runs, `running` says how to stop it if `aoc` is interrupted (see
+/// [`signals`]).
 fn drive(
     mut cmd: Command,
     stdin: Option<&[u8]>,
     timeout: Duration,
+    running: impl FnOnce(&Child) -> Running,
     on_timeout: impl FnOnce(&mut Child),
-) -> Result<(Exit, Vec<u8>, Vec<u8>)> {
+    live_stderr: bool,
+) -> Result<(Exit, Captured, Captured)> {
     cmd.stdin(if stdin.is_some() {
         Stdio::piped()
     } else {
@@ -401,6 +529,7 @@ fn drive(
     let mut child = cmd
         .spawn()
         .with_context(|| format!("starting {:?}", cmd.get_program()))?;
+    let _registered = signals::register(running(&child));
     let mut out_pipe = child.stdout.take().unwrap();
     let mut err_pipe = child.stderr.take().unwrap();
     let in_pipe = child.stdin.take();
@@ -411,16 +540,8 @@ fn drive(
                 let _ = pipe.write_all(data);
             });
         }
-        let out = s.spawn(move || {
-            let mut buf = Vec::new();
-            let _ = out_pipe.read_to_end(&mut buf);
-            buf
-        });
-        let err = s.spawn(move || {
-            let mut buf = Vec::new();
-            let _ = err_pipe.read_to_end(&mut buf);
-            buf
-        });
+        let out = s.spawn(move || capture(&mut out_pipe, false));
+        let err = s.spawn(move || capture(&mut err_pipe, live_stderr));
         let exit = match child.wait_timeout(timeout)? {
             Some(status) => exit_of(status),
             None => {
@@ -441,5 +562,44 @@ fn exit_of(status: ExitStatus) -> Exit {
     match status.code() {
         Some(c) => Exit::Code(c),
         None => Exit::Signal,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn small_output_is_kept_whole() {
+        let c = capture(&b"debug\n42\n"[..], false);
+        assert_eq!(c.bytes, b"debug\n42\n");
+        assert!(c.cut.is_none());
+    }
+
+    #[test]
+    fn big_output_keeps_its_start_and_end() {
+        let mut text = b"first line\n".to_vec();
+        while text.len() < 5 * KEEP_HEAD {
+            text.extend_from_slice(b"step 123456: visited=98765\n");
+        }
+        text.extend_from_slice(b"\n1234567\n");
+        let c = capture(&text[..], false);
+        let cut = c.cut.expect("something was left out");
+        assert_eq!(cut.at, KEEP_HEAD);
+        assert_eq!(c.bytes.len(), KEEP_HEAD + KEEP_TAIL);
+        assert_eq!(cut.skipped as usize, text.len() - KEEP_HEAD - KEEP_TAIL);
+        assert!(c.bytes.starts_with(b"first line\n"));
+        // The answer is still the last line, so checking it works.
+        assert!(crate::data::Expected::Answer("1234567".into()).matches(&c.bytes));
+
+        let mut shown = Vec::new();
+        write_cut(&mut shown, &c.bytes, c.cut).unwrap();
+        let shown = String::from_utf8(shown).unwrap();
+        assert!(
+            shown.contains("of output not shown"),
+            "{}",
+            &shown[KEEP_HEAD - 50..KEEP_HEAD + 80]
+        );
+        assert!(shown.ends_with("\n1234567\n"));
     }
 }
