@@ -9,11 +9,11 @@ Verified by CI against my puzzle inputs; see [Continuous integration](TOOLING.md
 
 ✅ both parts · 🟡 one part · ❌ failing · ❔ not verified yet · ⬜ not attempted
 
-### 2026 · 4 ⭐
+### 2026 · 8 ⭐
 
 | Implementation | Language | ⭐ | Days 1–12 |
 | --- | --- | --- | --- |
-| rust | rust | 4 | ✅✅⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| rust | rust | 8 | ✅✅✅✅⬜⬜⬜⬜⬜⬜⬜⬜ |
 
 ### 2025 · 14 ⭐
 
